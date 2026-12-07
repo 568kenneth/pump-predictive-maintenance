@@ -47,6 +47,14 @@ Accuracy is 94 to 98 % for every model, but it is not meaningful here because ab
 
 ![Degradation example](reports/figures/degradation_trend_example.png)
 
+## Dashboard preview
+
+The Streamlit dashboard shows each pump's health score, failure score, sensor trends, maintenance alerts and a ranked asset list. Because the sensor stream is pre-recorded, a **replay slider** (or a link such as `?hour=3650`) moves back in time so you can watch the risk build up before a failure. The screenshot below is PUMP-001 at hour 3650, inside its 48-hour at-risk window (shaded red), where the model raises a high alert.
+
+![Dashboard replay before a failure](reports/figures/dashboard_replay_before_failure.png)
+
+The pump locations and maintenance history in this view are invented placeholders, and the scores for pumps the model trained on are optimistic.
+
 ## What the results mean
 
 - **The models rank risk very well.** Logistic regression has ROC-AUC 0.999 and PR-AUC 0.94 across the 10 held-out pumps: the readings just before a failure get higher scores than normal readings. That is expected, because the simulation uses smooth, steady drifts.
@@ -95,7 +103,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python run_pipeline.py              # about 30 seconds: data, features, figures, models, database
 python src/evaluate_by_pump.py      # about 3 minutes: leave-one-pump-out evaluation
-streamlit run dashboard/app.py      # opens the dashboard in the browser
+streamlit run dashboard/app.py      # opens the dashboard; add ?hour=3650 to the address to replay a failure
 ```
 
 Fixed random seeds are used. A clean re-run reproduced the main-split results (small differences of about 0.01 in F1 appear between library versions).
