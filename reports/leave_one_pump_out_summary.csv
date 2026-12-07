@@ -1,0 +1,4 @@
+model,pumps,precision_mean,precision_std,recall_mean,recall_std,roc_auc_mean,pr_auc_mean,failures_with_alert,alert_hours_outside_window_mean
+logistic_regression,10,0.127,0.137,0.6,0.516,0.999,0.937,6,138.0
+random_forest,10,0.118,0.315,0.078,0.225,0.988,0.619,2,16.1
+xgboost,10,0.418,0.445,0.263,0.372,0.985,0.541,6,26.0
